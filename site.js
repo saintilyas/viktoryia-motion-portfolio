@@ -186,7 +186,7 @@ for (const link of document.querySelectorAll('a[href="#showreel"]')) {
     const visibleViewport = window.visualViewport;
     const viewportHeight = mobile ? (visibleViewport?.height ?? window.innerHeight) : window.innerHeight;
     const viewportOffset = mobile ? (visibleViewport?.offsetTop ?? 0) : 0;
-    const targetPosition = mobile ? viewportOffset + viewportHeight * 0.58 : viewportHeight / 2;
+    const targetPosition = viewportOffset + viewportHeight / 2;
     const top = window.scrollY + bounds.top + bounds.height / 2 - targetPosition;
     history.replaceState(history.state, '', '#showreel');
     window.scrollTo({ top:Math.max(0, top), behavior:reducedMotion.matches ? 'auto' : 'smooth' });
