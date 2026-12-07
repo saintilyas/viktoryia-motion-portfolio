@@ -17,7 +17,13 @@
   photograph.className = 'mobile-portrait';
   photograph.alt = 'Viktoryia Zhuk';
   photograph.sizes = '(max-width:767px) 46vw, 220px';
-  section('about').prepend(photograph);
+  const portraitFrame = document.createElement('div');
+  portraitFrame.className = 'mobile-portrait-frame';
+  const portraitCaption = document.createElement('span');
+  portraitCaption.className = 'mobile-portrait-caption';
+  portraitCaption.textContent = find('62:29').textContent.trim();
+  portraitFrame.append(photograph, portraitCaption);
+  section('about').prepend(portraitFrame);
 
   function copyHeading(source, id) {
     const heading = document.createElement('h2');

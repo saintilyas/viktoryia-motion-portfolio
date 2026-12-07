@@ -119,3 +119,17 @@
   .mobile-hero .layer-8 { flex-wrap:nowrap; gap:0 clamp(4px, 2vw, 12px); }
   .mobile-hero .layer-10, .mobile-hero .layer-11 { font-size:clamp(.65rem, 3vw, .75rem); }
 }
+
+@media (max-width:767px) {
+  .mobile-hero { overflow:hidden; }
+  .mobile-hero::before, .mobile-hero::after { content:''; position:absolute; z-index:-1; pointer-events:none; width:clamp(100px, 42vw, 190px); height:clamp(190px, 65vw, 300px); border:1px solid #983b40; border-radius:50%; opacity:.55; }
+  .mobile-hero::before { left:clamp(-160px, -34vw, -80px); top:12%; transform:rotate(-25deg); }
+  .mobile-hero::after { right:clamp(-160px, -34vw, -80px); bottom:8%; transform:rotate(25deg); }
+  .mobile-hero .hero-background { margin-top:10px; aspect-ratio:1.04; mask-image:radial-gradient(ellipse 96% 95% at center, #000 68%, transparent 100%); }
+  .mobile-hero .hero-background .layer-4 { top:49%; }
+  .mobile-hero .layer-251 { font-size:clamp(1.8rem, 8vw, 2.1rem); padding:10px 24px; min-height:50px; }
+  .mobile-portrait-frame { position:relative; width:min(46%,220px); }
+  .mobile-portrait-frame .mobile-portrait { display:block; width:100%; }
+  .mobile-portrait-caption { position:absolute; bottom:-16px; left:-18px; color:#fff9ed; font:500 clamp(1.05rem,4vw,1.3rem)/1 Caveat,cursive; transform:rotate(-8deg); white-space:nowrap; }
+  .mobile-showcase { padding-top:0; margin-top:-18px; }
+}
