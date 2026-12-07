@@ -338,11 +338,14 @@ function updateFolders() {
     Object.assign(state, { visible, front, current, clickable });
     if (!visible) continue;
 
-    const top = next
-      ? entry + (incomingTop - entry) * slide
-      : index === lastFolder ? restingTops[index] : stackTop - (stackFront - index) * gap;
+    const top = mobile
+      ? restingTops[index]
+      : next
+        ? entry + (incomingTop - entry) * slide
+        : index === lastFolder ? restingTops[index] : stackTop - (stackFront - index) * gap;
     const left = -(artLeft + folderArtworkWidth / 2) * fit;
-    const transform = `translate3d(${left}px, ${top}px, 0) scale(${fit})`;
+    const horizontalEntry = mobile && next ? (folderLayout.width / 2 + folderArtworkWidth * fit / 2 + 24) * (1 - slide) : 0;
+    const transform = `translate3d(${left + horizontalEntry}px, ${top}px, 0) scale(${fit})`;
     if (state.transform !== transform) {
       stack.style.transform = transform;
       state.transform = transform;
