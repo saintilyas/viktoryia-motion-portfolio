@@ -249,7 +249,7 @@ function easeFolderSlide(progress) {
 function layoutFolders() {
   const width = document.body.clientWidth;
   const previousCenter = folderLayout?.center ?? 0;
-  const viewportHeight = Math.round((parseFloat(getComputedStyle(folderStage).top) + previousCenter) * 2);
+  const viewportHeight = width < 768 ? window.innerHeight : Math.round((parseFloat(getComputedStyle(folderStage).top) + previousCenter) * 2);
   if (folderLayout?.width === width && folderLayout.scale === scale &&
       folderLayout.viewportHeight === viewportHeight) return false;
 
@@ -268,7 +268,7 @@ function layoutFolders() {
   const restingTops = [...previousTops, fourthTop].map(value => value - top);
   const stageHeight = Math.ceil(Math.max(...heights.slice(0, lastFolder)) / 2 - top);
   const center = stageHeight / 2;
-  const stickyTop = viewportHeight / 2 - center;
+  const stickyTop = width < 768 ? 0 : viewportHeight / 2 - center;
   const step = width < 768 ? clamp(viewportHeight * .19, 110, 180) : clamp(viewportHeight * .36, 180, 400);
   const release = step * (lastFolder + 0.16);
   const pinStart = (folders[0].artTop - 32) * scale;
@@ -338,11 +338,14 @@ function updateFolders() {
     Object.assign(state, { visible, front, current, clickable });
     if (!visible) continue;
 
-    const top = next
-      ? entry + (incomingTop - entry) * slide
-      : index === lastFolder ? restingTops[index] : stackTop - (stackFront - index) * gap;
+    const top = mobile
+      ? restingTops[index]
+      : next
+        ? entry + (incomingTop - entry) * slide
+        : index === lastFolder ? restingTops[index] : stackTop - (stackFront - index) * gap;
     const left = -(artLeft + folderArtworkWidth / 2) * fit;
-    const transform = `translate3d(${left}px, ${top}px, 0) scale(${fit})`;
+    const horizontalEntry = mobile && next ? (folderLayout.width / 2 + folderArtworkWidth * fit / 2 + 24) * (1 - slide) : 0;
+    const transform = `translate3d(${left + horizontalEntry}px, ${top}px, 0) scale(${fit})`;
     if (state.transform !== transform) {
       stack.style.transform = transform;
       state.transform = transform;
