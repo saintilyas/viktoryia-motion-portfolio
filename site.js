@@ -178,6 +178,15 @@ artboard.querySelector('[href="#work"]').href = '#work-anchor';
 
 const showreel = document.getElementById('showreel');
 const showreelPoster = showreel.querySelector('img');
+for (const link of document.querySelectorAll('a[href="#showreel"]')) {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    const bounds = showreel.getBoundingClientRect();
+    const top = window.scrollY + bounds.top + bounds.height / 2 - window.innerHeight / 2;
+    history.replaceState(history.state, '', '#showreel');
+    window.scrollTo({ top:Math.max(0, top), behavior:reducedMotion.matches ? 'auto' : 'smooth' });
+  });
+}
 function openShowreel(trigger) {
   openProject(trigger, { title:'Showreel', poster:showreelPoster, video:media.showreel, playOnOpen:true });
 }
