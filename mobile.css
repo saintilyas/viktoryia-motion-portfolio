@@ -107,3 +107,15 @@
   .mobile-gallery .photo-hit:nth-child(2) { padding:0; overflow:hidden; }
   .mobile-socials { padding-top:22px; }
 }
+
+@media (max-width:767px) {
+  .mobile-hero .layer-246 { font-size:clamp(.65rem, 2.8vw, .75rem); letter-spacing:.03em; }
+  .mobile-hero .layer-247 { letter-spacing:inherit; }
+  .mobile-about::before, .mobile-about::after { background-color:#fdf3e1; }
+  .mobile-works { padding-block:8px; }
+}
+
+@media (max-width:767px) {
+  .mobile-hero .layer-8 { flex-wrap:nowrap; gap:0 clamp(4px, 2vw, 12px); }
+  .mobile-hero .layer-10, .mobile-hero .layer-11 { font-size:clamp(.65rem, 3vw, .75rem); }
+}

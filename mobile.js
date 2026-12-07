@@ -104,6 +104,7 @@
   switchLayout();
   requestAnimationFrame(alignHeroBadge);
   document.fonts.ready.then(alignHeroBadge);
+  new ResizeObserver(alignHeroBadge).observe(title);
   window.addEventListener('resize', alignHeroBadge, { passive:true });
   mobileViewport.addEventListener('change', () => {
     switchLayout();
