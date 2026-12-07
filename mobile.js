@@ -95,6 +95,18 @@
     }
   }
 
+  const title = artboard.querySelector('.layer-243 h1');
+  function alignHeroBadge() {
+    if (!mobileViewport.matches) return;
+    const width = title.getBoundingClientRect().width;
+    section('hero').style.setProperty('--hero-title-width', width + 'px');
+  }
   switchLayout();
-  mobileViewport.addEventListener('change', switchLayout);
+  requestAnimationFrame(alignHeroBadge);
+  document.fonts.ready.then(alignHeroBadge);
+  window.addEventListener('resize', alignHeroBadge, { passive:true });
+  mobileViewport.addEventListener('change', () => {
+    switchLayout();
+    requestAnimationFrame(alignHeroBadge);
+  });
 }
