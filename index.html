@@ -13,6 +13,14 @@
   <link rel="stylesheet" href="mobile.css?v=35">
   <script>
     document.documentElement.classList.add('js', 'loading');
+    if (matchMedia('(max-width:767px)').matches) {
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      window.addEventListener('pageshow', () => {
+        window.scrollTo({ top:0, left:0, behavior:'instant' });
+        requestAnimationFrame(() => window.scrollTo({ top:0, left:0, behavior:'instant' }));
+      });
+    }
     window.addEventListener('load', () => {
       if (!document.querySelector('main').hasAttribute('aria-busy')) {
         document.documentElement.classList.remove('loading');
