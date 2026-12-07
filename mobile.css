@@ -122,14 +122,17 @@
 
 @media (max-width:767px) {
   .mobile-hero { overflow:hidden; }
-  .mobile-hero::before, .mobile-hero::after { content:''; position:absolute; z-index:-1; pointer-events:none; width:clamp(100px, 42vw, 190px); height:clamp(190px, 65vw, 300px); border:1px solid #983b40; border-radius:50%; opacity:.55; }
-  .mobile-hero::before { left:clamp(-160px, -34vw, -80px); top:12%; transform:rotate(-25deg); }
-  .mobile-hero::after { right:clamp(-160px, -34vw, -80px); bottom:8%; transform:rotate(25deg); }
-  .mobile-hero .hero-background { margin-top:10px; aspect-ratio:1.04; mask-image:radial-gradient(ellipse 96% 95% at center, #000 68%, transparent 100%); }
-  .mobile-hero .hero-background .layer-4 { top:49%; }
+  .mobile-hero::before, .mobile-hero::after { content:''; position:absolute; z-index:2; pointer-events:none; width:clamp(140px, 50vw, 220px); height:clamp(220px, 75vw, 320px); border:1px solid #983b40; border-radius:50%; opacity:.55; }
+  .mobile-hero::before { left:clamp(-195px, -42vw, -120px); top:17%; }
+  .mobile-hero::after { right:clamp(-195px, -42vw, -120px); bottom:14%; }
+  .mobile-hero .hero-background { margin-top:2px; aspect-ratio:1.35; mask-image:radial-gradient(ellipse 100% 100% at center, #000 44%, transparent 90%); }
+  .mobile-hero .hero-background .layer-4 { width:180%; right:7%; top:50%; transform:translateY(-42%); }
   .mobile-hero .layer-251 { font-size:clamp(1.8rem, 8vw, 2.1rem); padding:10px 24px; min-height:50px; }
   .mobile-portrait-frame { position:relative; width:min(46%,220px); }
   .mobile-portrait-frame .mobile-portrait { display:block; width:100%; }
-  .mobile-portrait-caption { position:absolute; bottom:-16px; left:-18px; color:#fff9ed; font:500 clamp(1.05rem,4vw,1.3rem)/1 Caveat,cursive; transform:rotate(-8deg); white-space:nowrap; }
-  .mobile-showcase { padding-top:0; margin-top:-18px; }
+  .mobile-portrait-caption { position:absolute; bottom:0; right:calc(100% + 10px); color:#fff9ed; font:500 clamp(1.05rem,4vw,1.3rem)/1 Caveat,cursive; transform:rotate(-8deg); white-space:nowrap; }
+  .mobile-showcase { padding-top:0; margin-top:-28px; }
+  .mobile-showcase::before, .mobile-showcase::after { content:''; position:absolute; z-index:-1; pointer-events:none; width:clamp(100px, 36vw, 160px); height:clamp(110px, 40vw, 180px); border:1px solid #873132; border-radius:50%; opacity:.52; transform:none; }
+  .mobile-showcase::before { left:clamp(-145px, -31vw, -85px); right:auto; top:0; }
+  .mobile-showcase::after { right:clamp(-145px, -31vw, -85px); left:auto; top:20px; margin:0; }
 }
